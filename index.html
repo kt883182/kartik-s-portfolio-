@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartik Tiwari | Ultra Premium</title>
+
+<style>
+.skill h3 {
+  font-size: 22px;
+  background: linear-gradient(90deg, #00ffd5, #0077ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.skill h3:hover {
+  text-shadow: 0 0 15px rgba(0,255,213,0.7), 0 0 25px rgba(0,119,255,0.7);
+  transform: scale(1.05);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background:#0b0b0c;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+.cursor{
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:radial-gradient(circle, rgba(0,255,200,0.2), transparent 60%);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:0;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 80px;
+    position:fixed;
+    width:100%;
+    background:rgba(15,15,15,0.6);
+    backdrop-filter:blur(15px);
+    z-index:10;
+}
+
+nav h1{font-size:22px;letter-spacing:2px;}
+
+nav ul{
+    display:flex;
+    gap:40px;
+    list-style:none;
+}
+
+nav li{
+    cursor:pointer;
+    position:relative;
+}
+
+nav li::after{
+    content:"";
+    position:absolute;
+    height:2px;
+    width:0%;
+    background:#00ffd5;
+    left:0;bottom:-5px;
+    transition:.3s;
+}
+
+nav li:hover::after{width:100%;}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero h1{
+    font-size:70px;
+    background:linear-gradient(90deg,#00ffd5,#0077ff);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+}
+
+.hero p{
+    margin-top:15px;
+    color:#aaa;
+    max-width:600px;
+}
+
+.btn{
+    margin-top:30px;
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#00ffd5,#0077ff);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 30px #00ffd5;
+}
+
+/* SECTION */
+section{padding:120px 80px;}
+.title{
+    text-align:center;
+    font-size:36px;
+    margin-bottom:60px;
+}
+
+/* SKILLS */
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.skill{
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    transition:.4s;
+}
+
+.skill:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(0,255,213,0.2);
+}
+
+/* PROJECTS */
+.project{
+    margin-bottom:60px;
+    padding:30px;
+    border-radius:20px;
+    background:#121212;
+}
+
+.project h3{margin-bottom:10px;}
+.project p{color:#aaa;margin-bottom:20px;}
+
+/* MEDIA GRID */
+.media{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.media img, .media video{
+    width:100%;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.media img:hover, .media video:hover{
+    transform:scale(1.05);
+}
+
+/* CONTACT BOX */
+.contact-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding:40px;
+}
+
+/* CARD STYLE */
+.contact-card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    padding:30px;
+    border-radius:20px;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.contact-card::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle,#00ffd5,transparent);
+    top:-150%;
+    left:-150%;
+    opacity:0;
+    transition:0.5s;
+    pointer-events: none; /* 👈 ensures links are clickable */
+}
+
+.contact-card:hover::before{
+    top:0;
+    left:0;
+    opacity:0.1;
+}
+
+.contact-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 20px 50px rgba(0,255,213,0.2);
+}
+
+.contact-card h3{
+    margin-bottom:10px;
+    font-size:20px;
+}
+
+.contact-card p{
+    color:#aaa;
+    margin-bottom:15px;
+}
+
+.contact-card a{
+    color:#00ffd5;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.contact-card a:hover{
+    text-decoration:underline;
+}
+
+.contact-card span{
+    color:#ccc;
+    font-size:14px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+}
+
+.Devil{
+    color: whitesmoke;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<nav>
+<h1>Kartik Tiwari</h1>
+<ul>
+<li onclick="go('home')">Home</li>
+<li onclick="go('skills')">Skills</li>
+<li onclick="go('projects')">Projects</li>
+<li onclick="go('contact')">Contact</li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+<h1>Kartik Tiwari</h1>
+<p>I create AI solutions, premium presentations, stunning designs and powerful edits that feel next-level.</p>
+<button class="btn" onclick="go('contact')">Work With Me</button> <!-- Scroll to contact -->
+</section>
+
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="title">Core Skills</h2>
+  <div class="skills">
+    
+    <div class="skill">
+      <h3>Technical Skills</h3>
+      <p>Strong foundation in electronics, coding (C++, Arduino), and hardware troubleshooting with a focus on innovation.</p>
+    </div>
+
+    <div class="skill">
+      <h3>Strategic Skills</h3>
+      <p>Expert at planning hackathon projects, balancing study routines, and tailoring solutions for maximum impact.</p>
+    </div>
+
+    <div class="skill">
+      <h3>Presentation & PPT Making</h3>
+      <p>Designing modern, minimal, and high-impact presentations that blend storytelling with technical clarity.</p>
+    </div>
+
+    <div class="skill">
+      <h3>Nature Photography</h3>
+      <p>Capturing unique perspectives of the natural world, blending creativity with technical precision.</p>
+    </div>
+
+    <div class="skill">
+      <h3>Topic Exploration</h3>
+      <p>Curious and proactive in exploring new domains, from AI to IoT, constantly learning and adapting.</p>
+    </div>
+
+  </div>
+</section>
+<!-- PROJECTS -->
+<section id="projects">
+<h2 class="title">Projects</h2>
+
+<div class="project">
+<h3>Underwater Communication Through LI-FI </h3>
+<p> Li-Fi prototype enabling reliable underwater communication for research, defense, and disaster recovery applications.</p>
+
+<div class="media">
+<img src="IMG20260401154453.jpg.jpeg" alt="Project Image">
+<img src="IMG20260401154358.jpg.jpeg" alt="Placeholder">
+<img src="li fi pic.jpeg" alt="Placeholder">
+</div>
+</div>
+
+<div class="project">
+<h3>Photography</h3>
+<p> Capturing unique perspectives of the natural world, blending creativity with technical precision.</p>
+
+<div class="media">
+<img src="Nature pics.2.jpeg" alt="Project Image">
+<img src="Nature pics.1.jpeg" alt="Placeholder">
+<img src="Nature pics.8.jpeg" alt="Placeholder">
+<img src="Nature pics.7.jpeg" alt="Placeholder">
+<img src="Nature pics.4.jpeg" alt="Placeholder">
+<img src="Nature pics.5.jpeg" alt="Placeholder">
+</div>
+</div>
+
+<div class="project">
+<h3>PPT Designs</h3>
+<p>Designed high-end presentations for clients with modern layouts and storytelling visuals.</p>
+
+<div class="media">
+<img src="Screenshot 2026-04-01 205525.png" alt="Placeholder">
+<img src="Screenshot 2026-04-01 205557.png" alt="Placeholder">
+</div>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 class="title">Get In Touch</h2>
+
+<div class="contact-box">
+
+    <!-- EMAIL -->
+    <div class="contact-card">
+        <h3>Email</h3>
+        <p>Drop me a message anytime</p>
+        <a href="mailto:kt549293@gmail.com" target="_blank">📧 kt549293@gmail.com</a>
+    </div>
+
+    <!-- LINKEDIN -->
+    <div class="contact-card">
+        <h3>LinkedIn</h3>
+        <p>Connect professionally</p>
+        <a href="https://www.linkedin.com/in/kartik-tiwari-47568a384?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">Visit Profile →</a>
+    </div>
+
+    <!-- LOCATION -->
+    <div class="contact-card">
+        <h3>Location</h3>
+        <p>Based in India</p>
+        <span>Available for remote work</span>
+    </div>
+
+</div>
+</section>  
+
+<footer>
+© 2026 Made by : <a href="mailto:kt549293@gmail.com" target="_blank" class="Kartik Tiwari">KARTIK TIWARI</a>
+</footer>
+
+<script>
+/* CURSOR */
+const cursor=document.querySelector(".cursor");
+document.addEventListener("mousemove",(e)=>{
+    cursor.style.top=e.clientY+"px";
+    cursor.style.left=e.clientX+"px";
+});
+
+/* SCROLL */
+function go(id){
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
